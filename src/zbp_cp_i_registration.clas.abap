@@ -1,0 +1,5 @@
+CLASS zbp_cp_i_registration DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcp_i_registration.
+ENDCLASS.
+
+CLASS zbp_cp_i_registration IMPLEMENTATION.
+ENDCLASS.

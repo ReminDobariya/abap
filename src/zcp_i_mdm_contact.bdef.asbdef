@@ -1,0 +1,28 @@
+managed implementation in class zbp_zcp_i_mdm_contact unique;
+strict ( 2 );
+
+define behavior for ZCP_I_MDM_CONTACT alias MdmContact
+persistent table zcp_dummy_cont
+lock master
+authorization master ( instance )
+{
+  update;
+  delete;
+
+  field ( readonly ) Email, BpId, CompanyName, AccessStatus,
+                     AccessStatusCriticality, IsActive;
+  field ( mandatory ) FirstName, LastName;
+
+  action ( features : instance ) extendAccess result [1] $self;
+  action ( features : instance ) deactivateUser result [1] $self;
+
+  mapping for zcp_dummy_cont {
+    Email      = email;
+    BpId       = bp_id;
+    FirstName  = first_name;
+    LastName   = last_name;
+    IsActive   = is_active;
+    IsMdmAdmin = is_mdm_admin;
+    ValidTo    = valid_to;
+  }
+}

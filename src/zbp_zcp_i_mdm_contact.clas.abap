@@ -1,0 +1,5 @@
+CLASS zbp_zcp_i_mdm_contact DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zcp_i_mdm_contact.
+ENDCLASS.
+
+CLASS zbp_zcp_i_mdm_contact IMPLEMENTATION.
+ENDCLASS.

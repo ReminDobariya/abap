@@ -1,0 +1,42 @@
+managed implementation in class zbp_cp_i_registration unique;
+strict ( 2 );
+
+define behavior for ZCP_I_Registration alias Registration
+persistent table zcp_reg_request
+with additional save
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+
+  field ( numbering : managed, readonly : update ) RequestId;
+  field ( readonly ) Status, CreatedAt, ApprovedBy, ApprovedAt;
+  field ( mandatory ) Email, BpNumber, FirstName, LastName;
+
+  determination setInitialStatus on modify { create; }
+
+  validation validateEmail on save { create; field Email; }
+  validation validateBP on save { create; field BpNumber; }
+
+  action ( features : instance ) approveRequest result [1] $self;
+  action ( features : instance ) rejectRequest result [1] $self;
+
+  side effects {
+    action approveRequest affects $self;
+    action rejectRequest affects $self;
+  }
+
+  mapping for zcp_reg_request {
+    RequestId  = request_id;
+    Email      = email;
+    BpNumber   = bp_number;
+    FirstName  = first_name;
+    LastName   = last_name;
+    Status     = status;
+    CreatedAt  = created_at;
+    ApprovedBy = approved_by;
+    ApprovedAt = approved_at;
+  }
+}

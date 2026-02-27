@@ -1,0 +1,9 @@
+projection;
+
+define behavior for ZCP_P_EQUIP
+{
+  use create;
+  use update;
+  use delete;
+  use action toggleFavorite;
+}

@@ -1,0 +1,107 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Equipment',
+        typeNamePlural: 'Equipments',
+        title: { type: #STANDARD, value: 'equipment_name' },
+        description: { type: #STANDARD, value: 'equipment' }
+    }
+}
+annotate entity ZCP_P_EQUIP with
+{
+
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      purpose: #STANDARD,
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'General Information',
+      position: 10
+    },
+    {
+      id: 'TechnicalInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Technical Details',
+      targetQualifier: 'Tech',
+      position: 20
+    }
+  ]
+
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  equipment;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  equipment_name;
+
+  @UI: {
+    lineItem: [{ position: 30 }],
+    identification: [{ position: 30 }]
+  }
+  validity_end_date;
+
+
+  @UI: {
+    lineItem: [{ position: 40 }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 30 }]
+  }
+  sales_organization;
+
+  @UI: {
+    lineItem: [{ position: 50 }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 40 }]
+  }
+  maintenance_plant;
+
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 10 }]
+  manufacturer;
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 20 }]
+  technical_type;
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 30 }]
+  gross_weight;
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 40 }]
+  weight_unit;
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 50 }]
+  construction_year;
+
+  @UI.fieldGroup: [{ qualifier: 'Tech', position: 60 }]
+  construction_month;
+
+  @UI: {
+  lineItem: [{
+    position: 60,
+    importance: #HIGH,
+    label: 'Favorite'
+  }]
+  }
+  IsFavoriteLabel;
+
+  @UI: {
+    lineItem: [{
+      position: 70,
+      type:       #FOR_ACTION,
+      dataAction: 'toggleFavorite',
+      label:      'Make Favorite',
+      inline:     true,
+      iconUrl:    'sap-icon://add-favorite'
+    }]
+  }
+  IsFavorite;
+
+
+}

@@ -1,0 +1,61 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Contact Person',
+    typeNamePlural: 'Contact Persons',
+    title: { type: #STANDARD, value: 'Email' },
+    description: { type: #STANDARD, value: 'CompanyName' }
+  }
+}
+annotate view ZCP_I_MDM_CONTACT with
+{
+  @UI.facet: [
+    { id: 'idDetails',
+      type: #IDENTIFICATION_REFERENCE,
+      label: 'Contact Details',
+      position: 10 }
+  ]
+
+  @UI: { lineItem: [ { position: 10 } ],
+         identification: [ { position: 10 } ],
+         selectionField: [ { position: 10 } ] }
+  @EndUserText.label: 'Email'
+  Email;
+
+  @UI: { lineItem: [ { position: 15 } ],
+         identification: [ { position: 15 } ] }
+  @EndUserText.label: 'First Name'
+  FirstName;
+
+  @UI: { lineItem: [ { position: 17 } ],
+         identification: [ { position: 17 } ] }
+  @EndUserText.label: 'Last Name'
+  LastName;
+
+  @UI: { lineItem: [ { position: 20 } ],
+         selectionField: [ { position: 20 } ] }
+  @EndUserText.label: 'Company'
+  CompanyName;
+
+  @UI: { lineItem: [
+           { position: 30, criticality: 'AccessStatusCriticality' },
+           { type: #FOR_ACTION, dataAction: 'extendAccess', label: 'Extend Access (+1 Year)' },
+           { type: #FOR_ACTION, dataAction: 'deactivateUser', label: 'Deactivate' }
+         ],
+         identification: [
+           { position: 30 },
+           { type: #FOR_ACTION, dataAction: 'extendAccess', label: 'Extend Access' },
+           { type: #FOR_ACTION, dataAction: 'deactivateUser', label: 'Deactivate User' }
+         ] }
+  @EndUserText.label: 'Access Status'
+  AccessStatus;
+
+  @UI: { lineItem: [ { position: 40 } ],
+         identification: [ { position: 40 } ] }
+  @EndUserText.label: 'Access Valid Until'
+  ValidTo;
+
+  @UI: { lineItem: [ { position: 50 } ] }
+  @EndUserText.label: 'MDM Admin'
+  IsMdmAdmin;
+}

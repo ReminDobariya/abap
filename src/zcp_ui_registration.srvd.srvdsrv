@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition - Regestration'
+define service ZCP_UI_REGISTRATION {
+  expose ZCP_I_Registration   as Registration;
+  expose ZCP_I_MDM_CONTACT    as MdmContact;
+  expose ZCP_I_CUSTOMER_EQUIP as CustomerEquipment;
+}

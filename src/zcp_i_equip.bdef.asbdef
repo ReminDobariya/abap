@@ -1,0 +1,25 @@
+managed implementation in class zbp_cp_equip unique;
+strict ( 2 );
+
+define behavior for ZCP_I_EQUIP
+persistent table zcp_equipment
+with additional save
+lock master
+authorization master ( instance )
+etag master validity_end_date
+{
+
+  create;
+  update;
+  delete;
+
+  action toggleFavorite result [1] $self;
+
+  field ( readonly ) IsFavorite;
+  field ( readonly ) IsFavoriteLabel;
+
+  side effects
+  {
+    action toggleFavorite affects field IsFavorite, field IsFavoriteLabel;
+  }
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Customer Portal Service Definition'
+@AbapCatalog.extensibility.extensible: true
+define service ZCP_SD_EQUIP
+  provider contracts odata_v2_ui {
+  expose ZCP_P_EQUIP as Equipment;
+}
